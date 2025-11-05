@@ -119,7 +119,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/message"/>
 
-            <androidx.appcompat.widget.AppCompatTextView
+            <!--<androidx.appcompat.widget.AppCompatTextView
                 android:onClick="@{createAccountClickListener}"
                 style="@style/secondary_button_label_style"
                 android:id="@+id/create_linphone_account"
@@ -138,7 +138,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/contact"
-                app:layout_constraintBottom_toTopOf="@id/continue_third_party_account_login" />
+                app:layout_constraintBottom_toTopOf="@id/continue_third_party_account_login" />-->
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:onClick="@{loginClickListener}"
@@ -153,7 +153,7 @@
                 android:paddingEnd="20dp"
                 android:text="@string/assistant_third_party_sip_account_warning_ok"
                 app:layout_constraintWidth_max="@dimen/button_max_width"
-                app:layout_constraintTop_toBottomOf="@id/create_linphone_account"
+                app:layout_constraintTop_toBottomOf="@id/contact"
                 app:layout_constraintBottom_toTopOf="@id/mountains"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />

@@ -82,12 +82,12 @@ class CorePreferences
             config.setBool("app", "auto_start", value)
         }
 
-    @get:AnyThread @set:WorkerThread
+    /*@get:AnyThread @set:WorkerThread
     var checkForUpdateServerUrl: String
         get() = config.getString("misc", "version_check_url_root", "").orEmpty()
         set(value) {
             config.setString("misc", "version_check_url_root", value)
-        }
+        }*/
 
     @get:AnyThread @set:WorkerThread
     var conditionsAndPrivacyPolicyAccepted: Boolean

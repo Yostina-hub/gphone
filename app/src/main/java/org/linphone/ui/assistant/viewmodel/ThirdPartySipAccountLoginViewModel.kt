@@ -23,7 +23,6 @@ import androidx.annotation.UiThread
 import androidx.annotation.WorkerThread
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import java.util.Locale
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.LinphoneApplication.Companion.corePreferences
 import org.linphone.R
@@ -53,11 +52,11 @@ class ThirdPartySipAccountLoginViewModel
 
     val password = MutableLiveData<String>()
 
-    val domain = MutableLiveData<String>()
+     val domain = MutableLiveData<String>()
 
     val displayName = MutableLiveData<String>()
 
-    val transport = MutableLiveData<String>()
+    // val transport = MutableLiveData<String>()
 
     val internationalPrefix = MutableLiveData<String>()
 
@@ -83,9 +82,9 @@ class ThirdPartySipAccountLoginViewModel
         MutableLiveData<Event<String>>()
     }
 
-    val defaultTransportIndexEvent: MutableLiveData<Event<Int>> by lazy {
+    /*val defaultTransportIndexEvent: MutableLiveData<Event<Int>> by lazy {
         MutableLiveData<Event<Int>>()
-    }
+    }*/
 
     val availableTransports = arrayListOf<String>()
 
@@ -143,18 +142,18 @@ class ThirdPartySipAccountLoginViewModel
         loginEnabled.addSource(username) {
             loginEnabled.value = isLoginButtonEnabled()
         }
-        loginEnabled.addSource(domain) {
+        /*loginEnabled.addSource(domain) {
             loginEnabled.value = isLoginButtonEnabled()
-        }
+        }*/
 
         // TODO: handle formatting errors ?
 
-        availableTransports.add(TransportType.Udp.name.uppercase(Locale.getDefault()))
-        availableTransports.add(TransportType.Tcp.name.uppercase(Locale.getDefault()))
-        availableTransports.add(TransportType.Tls.name.uppercase(Locale.getDefault()))
+        // availableTransports.add(TransportType.Udp.name.uppercase(Locale.getDefault()))
+        // availableTransports.add(TransportType.Tcp.name.uppercase(Locale.getDefault()))
+        // availableTransports.add(TransportType.Tls.name.uppercase(Locale.getDefault()))
 
-        coreContext.postOnCoreThread {
-            domain.postValue(corePreferences.thirdPartySipAccountDefaultDomain)
+        /*coreContext.postOnCoreThread {
+            // domain.postValue(corePreferences.thirdPartySipAccountDefaultDomain)
 
             val defaultTransport = corePreferences.thirdPartySipAccountDefaultTransport.uppercase(
                 Locale.getDefault()
@@ -165,7 +164,7 @@ class ThirdPartySipAccountLoginViewModel
                 availableTransports.size - 1
             }
             defaultTransportIndexEvent.postValue(Event(index))
-        }
+        }*/
     }
 
     @UiThread
@@ -174,18 +173,20 @@ class ThirdPartySipAccountLoginViewModel
             core.loadConfigFromXml(corePreferences.thirdPartyDefaultValuesPath)
 
             // Remove sip: in front of domain, just in case...
-            val domainValue = domain.value.orEmpty().trim()
-            val domainWithoutSip = if (domainValue.startsWith("sip:")) {
+            // val domainValue = domain.value.orEmpty().trim()
+            val domainValue = "196.190.220.102"
+            /*val domainWithoutSip = if (domainValue.startsWith("sip:")) {
                 domainValue.substring("sip:".length)
             } else {
                 domainValue
-            }
-            val domainAddress = Factory.instance().createAddress("sip:$domainWithoutSip")
+            }*/
+            val domainAddress = Factory.instance().createAddress("sip:$domainValue")
             val port = domainAddress?.port ?: -1
             if (port != -1) {
                 Log.w("$TAG It seems a port [$port] was set in the domain [$domainValue], removing it from SIP identity but setting it to proxy server URI")
             }
-            val domain = domainAddress?.domain ?: domainWithoutSip
+
+            val domain = domainAddress?.domain ?: domainValue
 
             // Allow to enter SIP identity instead of simply username
             // in case identity domain doesn't match proxy domain
@@ -206,7 +207,10 @@ class ThirdPartySipAccountLoginViewModel
             val identityAddress = Factory.instance().createAddress(identity)
             if (identityAddress == null) {
                 Log.e("$TAG Can't parse [$identity] as Address!")
-                showRedToast(R.string.assistant_login_cant_parse_address_toast, R.drawable.warning_circle)
+                showRedToast(
+                    R.string.assistant_login_cant_parse_address_toast,
+                    R.drawable.warning_circle
+                )
                 return@postOnCoreThread
             }
             Log.i("$TAG Computed SIP identity is [${identityAddress.asStringUriOnly()}]")
@@ -217,7 +221,10 @@ class ThirdPartySipAccountLoginViewModel
             }
             if (found != null) {
                 Log.w("$TAG An account with the same identity address [${found.params.identityAddress?.asStringUriOnly()}] already exists, do not add it again!")
-                showRedToast(R.string.assistant_account_login_already_connected_error, R.drawable.warning_circle)
+                showRedToast(
+                    R.string.assistant_account_login_already_connected_error,
+                    R.drawable.warning_circle
+                )
                 return@postOnCoreThread
             }
 
@@ -247,13 +254,14 @@ class ThirdPartySipAccountLoginViewModel
                 }
                 Factory.instance().createAddress(server)
             } else {
-                domainAddress ?: Factory.instance().createAddress("sip:$domainWithoutSip")
+                domainAddress ?: Factory.instance().createAddress("sip:$domainValue")
             }
-            proxyServerAddress?.transport = when (transport.value.orEmpty().trim()) {
+            proxyServerAddress?.transport = TransportType.Udp
+            /*proxyServerAddress?.transport = when (transport.value.orEmpty().trim()) {
                 TransportType.Tcp.name.uppercase(Locale.getDefault()) -> TransportType.Tcp
                 TransportType.Tls.name.uppercase(Locale.getDefault()) -> TransportType.Tls
                 else -> TransportType.Udp
-            }
+            }*/
             Log.i("$TAG Created proxy server SIP address [${proxyServerAddress?.asStringUriOnly()}]")
             accountParams.serverAddress = proxyServerAddress
 
@@ -269,11 +277,12 @@ class ThirdPartySipAccountLoginViewModel
                 null
             }
             if (outboundProxyAddress != null) {
-                outboundProxyAddress.transport = when (transport.value.orEmpty().trim()) {
+                outboundProxyAddress.transport = TransportType.Udp
+                /*outboundProxyAddress.transport = when (transport.value.orEmpty().trim()) {
                     TransportType.Tcp.name.uppercase(Locale.getDefault()) -> TransportType.Tcp
                     TransportType.Tls.name.uppercase(Locale.getDefault()) -> TransportType.Tls
                     else -> TransportType.Udp
-                }
+                }*/
                 Log.i("$TAG Created outbound proxy server SIP address [${outboundProxyAddress?.asStringUriOnly()}]")
                 accountParams.setRoutesAddresses(arrayOf(outboundProxyAddress))
             }
@@ -311,7 +320,7 @@ class ThirdPartySipAccountLoginViewModel
     @UiThread
     private fun isLoginButtonEnabled(): Boolean {
         // Password isn't mandatory as authentication could be Bearer
-        return username.value.orEmpty().isNotEmpty() && domain.value.orEmpty().isNotEmpty()
+        return username.value.orEmpty().isNotEmpty()
     }
 
     @UiThread

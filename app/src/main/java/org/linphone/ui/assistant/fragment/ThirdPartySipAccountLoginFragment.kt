@@ -60,7 +60,7 @@ class ThirdPartySipAccountLoginFragment : GenericFragment() {
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
             val transport = viewModel.availableTransports[position]
             Log.i("$TAG Selected transport updated [$transport]")
-            viewModel.transport.value = transport
+            // viewModel.transport.value = transport
         }
 
         override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -89,8 +89,8 @@ class ThirdPartySipAccountLoginFragment : GenericFragment() {
             viewModel.availableTransports
         )
         adapter.setDropDownViewResource(R.layout.generic_dropdown_cell)
-        binding.transport.adapter = adapter
-        binding.transport.onItemSelectedListener = dropdownListener
+        // binding.transport.adapter = adapter
+        // binding.transport.onItemSelectedListener = dropdownListener
 
         binding.viewModel = viewModel
         observeToastEvents(viewModel)
@@ -126,11 +126,11 @@ class ThirdPartySipAccountLoginFragment : GenericFragment() {
             }
         }
 
-        viewModel.defaultTransportIndexEvent.observe(viewLifecycleOwner) {
+        /*viewModel.defaultTransportIndexEvent.observe(viewLifecycleOwner) {
             it.consume { index ->
                 binding.transport.setSelection(index)
             }
-        }
+        }*/
 
         coreContext.bearerAuthenticationRequestedEvent.observe(viewLifecycleOwner) {
             it.consume { pair ->

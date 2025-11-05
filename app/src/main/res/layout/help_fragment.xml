@@ -179,7 +179,7 @@
                         app:layout_constraintStart_toEndOf="@id/privacy_policy_icon"
                         app:layout_constraintEnd_toEndOf="parent" />
 
-                    <ImageView
+                    <!--<ImageView
                         android:id="@+id/version_icon"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
@@ -250,7 +250,7 @@
                         app:constraint_referenced_ids="version, check_for_update"
                         app:layout_constraintStart_toEndOf="@id/version_icon"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/privacy_policy_subtitle" />
+                        app:layout_constraintTop_toBottomOf="@id/privacy_policy_subtitle" />-->
 
                     <ImageView
                         android:onClick="@{licensesClickListener}"
@@ -278,7 +278,7 @@
                         android:drawableEnd="@drawable/arrow_square_out"
                         android:drawablePadding="5dp"
                         app:drawableTint="?attr/color_main2_600"
-                        app:layout_constraintTop_toBottomOf="@id/version_flow"
+                        app:layout_constraintTop_toBottomOf="@id/privacy_policy_subtitle"
                         app:layout_constraintStart_toEndOf="@id/open_source_licenses_icon"
                         app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -342,7 +342,7 @@
                         app:layout_constraintStart_toEndOf="@id/translate_icon"
                         app:layout_constraintEnd_toEndOf="parent" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <!--<androidx.appcompat.widget.AppCompatTextView
                         style="@style/section_header_style"
                         android:id="@+id/advanced_title"
                         android:layout_width="0dp"
@@ -404,7 +404,7 @@
                         app:layout_constraintTop_toBottomOf="@id/debug_title"
                         app:layout_constraintStart_toEndOf="@id/debug_icon"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"/>
+                        app:layout_constraintBottom_toBottomOf="parent"/>-->
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 

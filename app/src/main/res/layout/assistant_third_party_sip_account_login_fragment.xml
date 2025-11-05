@@ -135,7 +135,7 @@
                     app:layout_constraintTop_toTopOf="@id/password"
                     app:layout_constraintBottom_toBottomOf="@id/password" />
 
-                <androidx.appcompat.widget.AppCompatTextView
+                <!--<androidx.appcompat.widget.AppCompatTextView
                     style="@style/header_style"
                     android:id="@+id/domain_label"
                     android:layout_width="wrap_content"
@@ -166,7 +166,7 @@
                     app:layout_constraintWidth_max="@dimen/text_input_max_width"
                     app:layout_constraintTop_toBottomOf="@id/domain_label"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"/>
+                    app:layout_constraintEnd_toEndOf="parent"/>-->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     style="@style/header_style"
@@ -178,7 +178,7 @@
                     android:layout_marginEnd="16dp"
                     android:labelFor="@id/display_name"
                     android:text="@string/sip_address_display_name"
-                    app:layout_constraintTop_toBottomOf="@id/domain"
+                    app:layout_constraintTop_toBottomOf="@id/password"
                     app:layout_constraintStart_toStartOf="@id/display_name"/>
 
                 <androidx.appcompat.widget.AppCompatEditText
@@ -201,7 +201,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"/>
 
-                <androidx.appcompat.widget.AppCompatTextView
+                <!--<androidx.appcompat.widget.AppCompatTextView
                     style="@style/header_style"
                     android:id="@+id/transport_label"
                     android:layout_width="wrap_content"
@@ -241,9 +241,9 @@
                     app:tint="?attr/color_main2_600"
                     app:layout_constraintTop_toTopOf="@id/transport"
                     app:layout_constraintBottom_toBottomOf="@id/transport"
-                    app:layout_constraintEnd_toEndOf="@id/transport"/>
+                    app:layout_constraintEnd_toEndOf="@id/transport"/>-->
 
-                <androidx.appcompat.widget.AppCompatTextView
+                <!--<androidx.appcompat.widget.AppCompatTextView
                     style="@style/section_header_style"
                     android:onClick="@{() -> viewModel.toggleAdvancedSettingsExpand()}"
                     android:id="@+id/advanced_settings"
@@ -377,7 +377,7 @@
                     app:layout_constraintWidth_max="@dimen/text_input_max_width"
                     app:layout_constraintTop_toBottomOf="@id/outbound_proxy_label"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"/>
+                    app:layout_constraintEnd_toEndOf="parent"/>-->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     style="@style/primary_button_label_style"
@@ -395,7 +395,7 @@
                     android:text="@string/assistant_account_login"
                     app:layout_constraintWidth_max="@dimen/button_max_width"
                     app:layout_constraintVertical_bias="1"
-                    app:layout_constraintTop_toBottomOf="@id/outbound_proxy"
+                    app:layout_constraintTop_toBottomOf="@id/display_name"
                     app:layout_constraintBottom_toTopOf="@id/mountains"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />

@@ -55,7 +55,7 @@ class HelpViewModel
 
     val firebaseProjectId = MutableLiveData<String>()
 
-    val checkUpdateAvailable = MutableLiveData<Boolean>()
+    // val checkUpdateAvailable = MutableLiveData<Boolean>()
 
     val uploadLogsAvailable = MutableLiveData<Boolean>()
 
@@ -165,7 +165,7 @@ class HelpViewModel
         coreContext.postOnCoreThread { core ->
             core.addListener(coreListener)
 
-            checkUpdateAvailable.postValue(corePreferences.checkForUpdateServerUrl.isNotEmpty())
+            // /checkUpdateAvailable.postValue(corePreferences.checkForUpdateServerUrl.isNotEmpty())
             uploadLogsAvailable.postValue(!core.logCollectionUploadServerUrl.isNullOrEmpty())
         }
     }
